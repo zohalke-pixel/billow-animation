@@ -415,3 +415,96 @@ footer > span {
   }
 }
 
+.gallery-page {
+  background: #101f40;
+  color: #f5e8d8;
+}
+
+.gallery-container {
+  padding: 70px 6%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.gallery-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.gallery-heading span {
+  color: #a9d9e8;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.gallery-heading h1 {
+  font-size: clamp(30px, 6vw, 55px);
+  margin: 25px 0;
+}
+
+.gallery-heading em {
+  color: #f3c6ae;
+  font-style: normal;
+}
+
+.gallery-heading p {
+  color: #c5d3e2;
+  line-height: 2;
+}
+
+.art-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.art-item {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 25px;
+  background: #20365a;
+}
+
+.art-item img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.art-item:hover img {
+  transform: scale(1.04);
+}
+
+.art-item figcaption {
+  padding: 17px;
+  color: #f3c6ae;
+}
+
+.back-home {
+  display: inline-block;
+  margin-top: 55px;
+  color: #a9d9e8;
+  text-decoration: none;
+  padding: 14px 22px;
+  border: 1px solid #a9d9e8;
+  border-radius: 30px;
+}
+
+.work-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.work-card small {
+  display: block;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .art-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
