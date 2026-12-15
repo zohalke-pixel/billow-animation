@@ -656,3 +656,16 @@ footer > span {
   color: white;
   font-size: 14px;
 }
+a.work-card {
+  display: flex;
+  text-decoration: none;
+  color: inherit;
+  box-sizing: border-box;
+}
+
+a.work-card h3,
+a.work-card p,
+a.work-card span,
+a.work-card small {
+  color: inherit;
+}
