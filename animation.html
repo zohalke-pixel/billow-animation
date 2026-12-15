@@ -1,1 +1,205 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Animation | Billow</title>
 
+  <style>
+    .animation-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+      padding: 35px 15px;
+      box-sizing: border-box;
+    }
+
+    .animation-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .animation-heading h1 {
+      font-size: 30px;
+    }
+
+    .animation-heading em {
+      color: #78b9d1;
+      font-style: normal;
+    }
+
+    .video-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .video-card {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      background: linear-gradient(135deg, #315e89, #a9d9e8);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+    }
+
+    .video-card .play-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .video-card strong {
+      font-size: 15px;
+    }
+
+    .video-card small {
+      color: white;
+    }
+
+    .video-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(5, 12, 30, 0.96);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .video-modal.active {
+      display: flex;
+    }
+
+    .video-modal-content {
+      width: 100%;
+      max-width: 950px;
+      position: relative;
+    }
+
+    .video-modal-close {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      right: 0;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .videas-embed {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #000;
+    }
+
+    @media (max-width: 480px) {
+      .video-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body class="gallery-page">
+
+  <header>
+    <div class="logo">✳ BILLOW</div>
+    <nav>
+      <a href="index.html">خانه</a>
+      <a href="index.html#about">درباره ما</a>
+      <a href="index.html#contact">تماس</a>
+    </nav>
+  </header>
+
+  <main class="animation-container">
+
+    <div class="animation-heading">
+      <span>OUR MOVING WORLDS</span>
+      <h1>جهانِ <em>انیمیشن</em></h1>
+      <p>قصه‌هایی که به حرکت درآمده‌اند.</p>
+    </div>
+
+    <div class="video-gallery">
+
+      <button class="video-card" id="openVideo">
+        <span class="play-icon">▶</span>
+        <strong>Animation 01</strong>
+        <small>برای تماشای ویدیو کلیک کن</small>
+      </button>
+
+    </div>
+
+    <a href="index.html#portfolio" class="back-home">
+      ← بازگشت به جهان بیلو
+    </a>
+
+  </main>
+
+  <div class="video-modal" id="videoModal">
+    <div class="video-modal-content">
+
+      <button class="video-modal-close" id="closeVideo">×</button>
+
+      <div class="videas-embed">
+        <script
+          src="https://app.videas.com/embed.js"
+          data-embed="01a27be8-1372-77c3-9d2c-cb2b7ca54bc5"
+          data-aspect-ratio="1.7778"
+          async>
+        </script>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const videoModal = document.getElementById("videoModal");
+
+    document.getElementById("openVideo").addEventListener("click", () => {
+      videoModal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    });
+
+    document.getElementById("closeVideo").addEventListener("click", () => {
+      videoModal.classList.remove("active");
+      document.body.style.overflow = "";
+    });
+
+    videoModal.addEventListener("click", (event) => {
+      if (event.target === videoModal) {
+        videoModal.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        videoModal.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+    });
+  </script>
+
+</body>
+</html>
