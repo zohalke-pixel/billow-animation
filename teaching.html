@@ -5,56 +5,212 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <title>Teaching | Billow</title>
-  
-<style>
-.teaching-page {
-  overflow-x: hidden;
+  <title>چطور آموزش می‌دیم؟ | Billow</title>
+
+  <style>
+    .teaching-page {
+      overflow-x: hidden;
+    }
+
+    .teaching-container {
+      width: 100%;
+      max-width: 900px;
+      margin: auto;
+      padding: 45px 22px 80px;
+      box-sizing: border-box;
+    }
+
+    .teaching-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .teaching-heading span {
+      color: #a8d9e8;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .teaching-heading h1 {
+      font-size: clamp(28px, 6vw, 44px);
+      line-height: 1.8;
+      margin: 15px 0;
+    }
+
+    .teaching-heading p {
+      font-size: 19px;
+      line-height: 2;
+    }
+
+    .teaching-article {
+      width: 100%;
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .teaching-article p {
+      font-size: 17px;
+      line-height: 2.3;
+      margin: 22px 0;
+      text-align: justify;
+      overflow-wrap: anywhere;
+    }
+
+    .teaching-article h2 {
+      font-size: clamp(21px, 5vw, 28px);
+      line-height: 1.9;
+      margin: 55px 0 20px;
+      color: #f5d18c;
+    }
+
+    .teaching-article strong {
+      color: #a8d9e8;
+      line-height: 2.2;
+    }
+
+    .teaching-article ul {
+      padding-right: 25px;
+      line-height: 2.5;
+      font-size: 17px;
+    }
+
+    .teaching-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 600px;
+      object-fit: contain;
+      margin: 35px auto;
+      border-radius: 16px;
+    }
+
+    .teaching-video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin: 30px auto 45px;
+      border-radius: 16px;
+      background: #050b1b;
+      object-fit: contain;
+    }
+
+    .teaching-divider {
+      width: 65px;
+      height: 3px;
+      background: #a8d9e8;
+      border: none;
+      border-radius: 5px;
+      margin: 55px auto;
+      opacity: 0.8;
+    }
+
+    .teaching-final {
+      text-align: center;
+      margin-top: 55px;
+      padding: 30px 15px;
+      border: 1px solid rgba(168,217,232,0.4);
+      border-radius: 20px;
+    }
+
+    .teaching-final p {
+      text-align: center;
+    }
+
+    .teaching-back {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      margin: 55px auto 0;
+      padding: 15px 28px;
+      border: 1px solid #a8d9e8;
+      border-radius: 50px;
+      color: #a8d9e8;
+      text-decoration: none;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 600px) {
+      .teaching-container {
+        padding: 35px 18px 60px;
+      }
+
+      .teaching-article p {
+        font-size: 16px;
+        line-height: 2.2;
+      }
+
+      .teaching-article ul {
+        font-size: 16px;
+      }
+
+      .teaching-image {
+        margin: 25px auto;
+        border-radius: 12px;
+      }
+
+      .teaching-article h2 {
+        margin-top: 42px;
+      }
+    }
+    
+.student-works {
+  margin-top: 75px;
+  padding-top: 45px;
+  border-top: 1px solid rgba(168,217,232,0.3);
 }
 
-.teaching-page .animation-container {
-  width: 100%;
-  max-width: 100%;
-  padding: 45px 20px;
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
-.teaching-page .animation-heading {
-  width: 100%;
-  max-width: 750px;
-  margin: 0 auto 45px;
+.student-works-heading {
   text-align: center;
-  box-sizing: border-box;
+  margin-bottom: 35px;
 }
 
-.teaching-page .animation-heading > span {
-  display: block;
-  font-size: clamp(12px, 3.5vw, 17px);
-  overflow-wrap: anywhere;
+.student-works-heading span {
+  color: #a8d9e8;
+  font-size: 13px;
+  letter-spacing: 1px;
 }
 
-.teaching-page .animation-heading h1 {
-  font-size: clamp(25px, 6vw, 38px);
+.student-works-heading h2 {
+  color: #f5d18c;
+  font-size: clamp(23px, 5vw, 32px);
   line-height: 1.8;
-  overflow-wrap: anywhere;
-  word-break: normal;
+  margin: 15px 0;
 }
 
-.teaching-page .animation-heading p {
-  font-size: clamp(15px, 4vw, 20px);
-  line-height: 2;
-  overflow-wrap: anywhere;
+.student-works-heading p {
+  font-size: 16px;
+  line-height: 2.2;
 }
 
-.teaching-page .back-home {
-  display: inline-flex;
-  max-width: 100%;
-  box-sizing: border-box;
-  white-space: normal;
+.student-video-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
-</style>
 
+.student-video-card {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #202e50;
+}
+
+.student-video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .student-video-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
 </head>
 
 <body class="gallery-page teaching-page">
@@ -68,21 +224,339 @@
     </nav>
   </header>
 
-  <main class="animation-container">
+  <main class="teaching-container">
 
-    <div class="animation-heading">
+    <div class="teaching-heading">
       <span>OUR CREATIVE PROCESS</span>
-      <h1>چطور <em>آموزش می‌دیم؟</em></h1>
-      <p>از اولین ایده تا آخرین فریم کنار شماییم !</p>
+      <h1>چطور آموزش می‌دیم؟</h1>
+      <p>از اولین ایده تا آخرین فریم کنار شماییم!</p>
     </div>
 
-    <!-- محتوای آموزشی را بعداً اینجا اضافه می‌کنیم -->
+    <article class="teaching-article">
 
-    <a href="index.html#portfolio" class="back-home">
+      <p>
+        در بیلو، انیمیشن رو فقط به معنی حرکت دادن یک شخصیت نمی‌دونیم.
+        برای ما، ساخت یک انیمیشن یعنی خلق یک جهان؛ جهانی که از ایده شروع
+        می‌شه، شخصیت‌ها و فضاهای خودش رو پیدا می‌کنه، داستانش شکل می‌گیره
+        و در نهایت جان می‌گیره.
+      </p>
+
+      <img class="teaching-image"
+        src="images/image-01-tich.png"
+        alt="تصویر آموزشی بیلو">
+
+      <p>
+        به همین دلیل، آموزش ما فقط به تکنیک‌های انیمیت محدود نمی‌شه.
+        ما طراحی، فضاسازی، شخصیت‌پردازی، روایت بصری و اجرای انیمیشن رو
+        در کنار هم پیش می‌بریم تا هنرجو بتونه از نقطه صفر تا خلق یک اثر
+        مستقل، مسیر کامل تولید رو تجربه کنه.
+      </p>
+
+      <p>
+        <strong>
+          در بیلو قرار نیست فقط انیماتور تربیت کنیم؛ می‌خوایم بهتون کمک
+          کنیم نگاه یک خالق و کارگردان رو پیدا کنید.
+        </strong>
+      </p>
+
+      <img class="teaching-image"
+        src="images/image-02-tich.png"
+        alt="تصویر دوم آموزش">
+
+      <hr class="teaching-divider">
+
+      <h2>۱. اول یاد می‌گیریم چطور ببینیم و بسازیم</h2>
+
+      <p>
+        قبل از اینکه چیزی رو متحرک کنیم، باید بدونیم چی می‌سازیم!
+      </p>
+
+      <p>
+        از ایده‌پردازی و پیدا کردن سوژه گرفته تا طراحی شخصیت، شناخت فرم،
+        رنگ، ترکیب‌بندی، فضاسازی و ساخت دنیای بصری اثر، همه بخشی از مسیر
+        آموزش ما هستن.
+      </p>
+
+      <p>
+        اینجا یاد می‌گیریم چطور ایده‌هامون رو به تصویر تبدیل کنیم و برای
+        هر داستان، شخصیت‌ها و فضای مخصوص خودش رو خلق کنیم.
+      </p>
+
+      <img class="teaching-image"
+        src="images/image-03-tich.png"
+        alt="ایده پردازی و طراحی">
+
+      <hr class="teaching-divider">
+
+      <h2>۲. طراحی و انیمیت، دو مسیر جدا نیستن!</h2>
+
+      <p>
+        یکی از مهم‌ترین ویژگی‌های آموزش در بیلو اینه که طراحی رو از
+        انیمیشن جدا نمی‌کنیم.
+      </p>
+
+      <p>
+        هنرجو در کنار یادگیری اصول انیمیشن، با طراحی کاراکتر، طراحی
+        فیگوراتیو، طراحی محیط، ساخت اَکسسوار، شناخت فرم و آماده‌سازی
+        عناصر بصری هم آشنا می‌شه.
+      </p>
+
+      <p>
+        چون باور داریم کسی که قراره یک اثر انیمیشنی خلق کنه، باید بتونه
+        علاوه بر جان بخشیدن به تصاویر، دنیایی رو که در اون اتفاق می‌افتن
+        هم به خوبی طراحی کنه.
+      </p>
+
+      <img class="teaching-image"
+        src="images/image-04-tich.png"
+        alt="طراحی و انیمیت">
+
+      <hr class="teaching-divider">
+
+      <h2>۳. با تکنیک‌های مختلف انیمیشن آشنا می‌شیم</h2>
+
+      <p>
+        انیمیشن فقط یک روش برای ساخته شدن نداره. ما در بیلو تکنیک‌های
+        مختلف رو از مبانی تئوری تا اجرای عملی آموزش می‌دیم:
+      </p>
+
+      <ul>
+        <li>انیمیشن کات‌اوت دیجیتال و دستی</li>
+        <li>انیمیشن فریم‌به‌فریم دیجیتال و دستی</li>
+        <li>استاپ‌موشن عروسکی</li>
+        <li>استاپ‌موشن صحنه‌ای</li>
+        <li>و تکنیک‌ها و شیوه‌های اجرایی مرتبط با هر پروژه</li>
+      </ul>
+
+      <img class="teaching-image"
+        src="images/image-05-tich.png"
+        alt="تکنیک‌های مختلف انیمیشن">
+
+      <p>
+        در هر تکنیک، ابتدا با اصول و منطق اجرایی اون آشنا می‌شیم و بعد
+        قدم‌به‌قدم وارد مرحله ساخت می‌شیم.
+      </p>
+
+      <hr class="teaching-divider">
+
+      <h2>۴. تئوری رو یاد می‌گیریم، اما در تئوری متوقف نمی‌شیم!</h2>
+
+      <p>
+        اصول حرکت، زمان‌بندی، ریتم، وزن، اغراق، بازیگری، میزانسن و روایت
+        بصری از جمله مباحثی هستن که در طول آموزش باهاشون سروکار داریم.
+      </p>
+
+      <p>
+        اما قرار نیست فقط درباره این مفاهیم صحبت کنیم. هر مبحث با تمرین
+        و اجرای عملی همراهه تا هنرجو بتونه چیزی رو که یاد گرفته، واقعاً
+        در یک اثر به کار بگیره.
+      </p>
+
+      <p><strong>پروژه اجرایی توسط هنرجو:</strong></p>
+
+      <video
+        id="studentVideo"
+        class="teaching-video"
+        controls
+        playsinline
+        preload="metadata"
+      >
+        <source src="videos/Video-01-tich.mp4" type="video/mp4">
+        مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+      </video>
+
+      <hr class="teaching-divider">
+
+      <h2>۵. پروژه می‌سازیم، نه فقط تمرین!</h2>
+
+      <p>
+        یادگیری وقتی کامل می‌شه که بتونیم دانسته‌هامون رو به یک اثر واقعی
+        تبدیل کنیم.
+      </p>
+
+      <p>
+        به همین خاطر، در طول مسیر با پروژه‌های عملی پیش می‌ریم؛ از
+        تمرین‌های کوچک و هدفمند تا طراحی و تولید یک پروژه انیمیشنی کامل.
+      </p>
+
+      <p>
+        در این مسیر، مراحل مختلف تولید رو تجربه می‌کنیم: توسعه ایده،
+        طراحی، پیش‌تولید، ساخت عناصر، انیمیت، اجرا و آماده‌سازی خروجی نهایی.
+      </p>
+
+      <img class="teaching-image"
+        src="images/image-06-tich.png"
+        alt="پروژه‌های عملی">
+
+      <hr class="teaching-divider">
+
+      <h2>۶. آموزش آنلاین، اما با همراهی واقعی</h2>
+
+      <p>
+        تمام آموزش‌ها به‌صورت آنلاین برگزار می‌شن، اما آنلاین بودن به
+        معنی تنها موندن هنرجو نیست!
+      </p>
+
+      <p>
+        ما در طول مسیر، مرحله‌به‌مرحله همراهتون هستیم؛ تمرین‌ها بررسی
+        می‌شن، اشکالات مشخص می‌شن، بازخورد می‌گیرید و برای اصلاح و
+        پیشرفت راهنمایی می‌شید.
+      </p>
+
+      <p>
+        هدف اینه که بدون سردرگمی و با شناخت دقیق هر مرحله، از یک بخش
+        به بخش بعدی برسید.
+      </p>
+
+      <img class="teaching-image"
+        src="images/image-07-tich.png"
+        alt="همراهی در آموزش آنلاین">
+
+      <hr class="teaching-divider">
+
+      <h2>۷. خلاقیت نباید قربانی هزینه بشه!</h2>
+
+      <p>
+        یکی از دغدغه‌های اصلی ما در بیلو، دسترس‌پذیر کردن آموزش انیمیشنه.
+      </p>
+
+      <p>
+        برای یادگیری و ساخت انیمیشن، همیشه به تجهیزات گران‌قیمت،
+        متریال تخصصی یا امکانات یک استودیوی بزرگ نیاز نیست.
+      </p>
+
+      <p>
+        ما تلاش می‌کنیم تا جای ممکن از ابزارها، نرم‌افزارها و متریال‌های
+        اقتصادی و در دسترس استفاده کنیم و روش‌هایی رو آموزش بدیم که با
+        امکانات ساده‌تر هم قابل اجرا باشن.
+      </p>
+
+      <p>
+        چون دوست نداریم هزینه تجهیزات و مواد اولیه، مانع ورود کسی به
+        دنیای انیمیشن بشه.
+      </p>
+
+      <img class="teaching-image"
+        src="images/image-08-tich.png"
+        alt="ابزارهای اقتصادی انیمیشن">
+
+      <img class="teaching-image"
+        src="images/image-09-tich.png"
+        alt="امکانات ساخت انیمیشن">
+
+      <hr class="teaching-divider">
+
+      <h2>در نهایت، قراره به کجا برسیم؟</h2>
+
+      <p>
+        در پایان این مسیر، هدف فقط این نیست که چند تکنیک بلد باشید یا
+        چند تمرین انیمیشن ساخته باشید.
+      </p>
+
+      <p>
+        می‌خوایم بتونید یک ایده رو پرورش بدید، شخصیت و فضای مخصوصش رو
+        طراحی کنید، تکنیک مناسب رو انتخاب کنید، مراحل تولید رو مدیریت
+        کنید و در نهایت اثری خلق کنید که از ابتدا تا انتها متعلق به
+        نگاه و خلاقیت خودتونه.
+      </p>
+
+      <img class="teaching-image"
+        src="images/image-10-tich.png"
+        alt="خلق یک اثر مستقل">
+
+      <div class="teaching-final">
+        <p>
+          <strong>
+            از طراحی یک شخصیت تا کارگردانی یک جهان متحرک؛ این مسیریه
+            که در بیلو با هم طی می‌کنیم.
+          </strong>
+        </p>
+
+        <p>
+          بیلو؛ یادگیری انیمیشن، از پایه تا خلق یک اثر مستقل.
+        </p>
+      </div>
+
+<section class="student-works">
+
+  <div class="student-works-heading">
+    <span>STUDENT PROJECTS</span>
+    <h2>جهان‌هایی که هنرجوها ساختن</h2>
+    <p>
+      اینجا می‌تونید بخشی از تجربه‌ها، تمرین‌ها و
+      پروژه‌های اجرایی هنرجوهای بیلو رو ببینید.
+    </p>
+  </div>
+
+  <div class="student-video-gallery">
+
+    <!-- نمونه ویدیوی اول را بعداً اینجا قرار می‌دهیم -->
+
+    <!-- نمونه ویدیوی دوم را بعداً اینجا قرار می‌دهیم -->
+
+    <!-- نمونه ویدیوی سوم را بعداً اینجا قرار می‌دهیم -->
+
+  </div>
+
+</section>
+
+    </article>
+
+    <a href="index.html#portfolio" class="teaching-back">
       ← بازگشت به جهان بیلو
     </a>
 
   </main>
+
+  <script>
+    // استخراج خودکار کاور از فریم ثانیه چهارم ویدیو
+    const studentVideo = document.getElementById("studentVideo");
+
+    studentVideo.addEventListener("loadedmetadata", () => {
+      if (studentVideo.duration > 4) {
+        const thumbnailVideo = document.createElement("video");
+
+        thumbnailVideo.src = "videos/Video-01-tich.mp4";
+        thumbnailVideo.muted = true;
+        thumbnailVideo.playsInline = true;
+        thumbnailVideo.preload = "auto";
+
+        thumbnailVideo.style.position = "fixed";
+        thumbnailVideo.style.left = "-9999px";
+        thumbnailVideo.style.width = "1px";
+        thumbnailVideo.style.height = "1px";
+        thumbnailVideo.style.opacity = "0";
+
+        document.body.appendChild(thumbnailVideo);
+
+        thumbnailVideo.addEventListener("loadedmetadata", () => {
+          thumbnailVideo.currentTime = 4;
+        }, { once: true });
+
+        thumbnailVideo.addEventListener("seeked", () => {
+          const canvas = document.createElement("canvas");
+
+          canvas.width = thumbnailVideo.videoWidth;
+          canvas.height = thumbnailVideo.videoHeight;
+
+          const context = canvas.getContext("2d");
+          context.drawImage(
+            thumbnailVideo,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+          );
+
+          studentVideo.poster = canvas.toDataURL("image/jpeg", 0.85);
+
+          thumbnailVideo.remove();
+        }, { once: true });
+
+        thumbnailVideo.load();
+      }
+    });
+  </script>
 
 </body>
 </html>
