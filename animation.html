@@ -250,7 +250,26 @@ document.addEventListener("keydown", (event) => {
     closeVideo();
   }
 });
+const videoModal2 = document.getElementById("videoModal2");
+const video2 = videoModal2.querySelector("video");
 
+document.getElementById("openVideo2").addEventListener("click", () => {
+  videoModal2.classList.add("active");
+  document.body.style.overflow = "hidden";
+});
+
+function closeVideo2() {
+  videoModal2.classList.remove("active");
+  video2.pause();
+  video2.currentTime = 0;
+  document.body.style.overflow = "";
+}
+
+document.getElementById("closeVideo2").addEventListener("click", closeVideo2);
+
+videoModal2.addEventListener("click", (event) => {
+  if (event.target === videoModal2) closeVideo2();
+});
   </script>
 
 </body>
