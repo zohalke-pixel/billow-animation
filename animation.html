@@ -161,49 +161,53 @@
 
       <button class="video-modal-close" id="closeVideo">×</button>
 
-      <div class="videas-embed">
-        <script
-      <video
+      
+<video
+  id="portfolioVideo"
   controls
   playsinline
   preload="metadata"
-  style="width:100%; aspect-ratio:16/9; background:#000; border-radius:16px;"
+  style="display:block; width:100%; aspect-ratio:16/9; background:#000; border-radius:12px;"
 >
   <source src="videos/animation-01.mp4" type="video/mp4">
   مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
-    </video>
-        </script>
-      </div>
+</video>
+
 
     </div>
   </div>
 
   <script>
-    const videoModal = document.getElementById("videoModal");
+    
+const videoModal = document.getElementById("videoModal");
+const video = document.getElementById("portfolioVideo");
 
-    document.getElementById("openVideo").addEventListener("click", () => {
-      videoModal.classList.add("active");
-      document.body.style.overflow = "hidden";
-    });
+document.getElementById("openVideo").addEventListener("click", () => {
+  videoModal.classList.add("active");
+  document.body.style.overflow = "hidden";
+});
 
-    document.getElementById("closeVideo").addEventListener("click", () => {
-      videoModal.classList.remove("active");
-      document.body.style.overflow = "";
-    });
+function closeVideo() {
+  videoModal.classList.remove("active");
+  document.body.style.overflow = "";
+  video.pause();
+  video.currentTime = 0;
+}
 
-    videoModal.addEventListener("click", (event) => {
-      if (event.target === videoModal) {
-        videoModal.classList.remove("active");
-        document.body.style.overflow = "";
-      }
-    });
+document.getElementById("closeVideo").addEventListener("click", closeVideo);
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        videoModal.classList.remove("active");
-        document.body.style.overflow = "";
-      }
-    });
+videoModal.addEventListener("click", (event) => {
+  if (event.target === videoModal) {
+    closeVideo();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeVideo();
+  }
+});
+
   </script>
 
 </body>
