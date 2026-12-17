@@ -204,6 +204,14 @@
   >
   <span class="play-icon">▶</span>
       </button>
+      <button class="video-card" id="openVideo3">
+  <img
+    src="images/animation4-cover.png"
+    alt="Animation 04"
+    class="video-cover"
+  >
+  <span class="play-icon">▶</span>
+      </button>
     </div>
 
     <a href="index.html#portfolio" class="back-home">
@@ -253,6 +261,23 @@
   <div class="video-modal-content">
 
     <button class="video-modal-close" id="closeVideo3">×</button>
+
+    <video
+      controls
+      playsinline
+      preload="metadata"
+      style="width:100%; aspect-ratio:16/9; background:#000; border-radius:16px;"
+    >
+      <source src="videos/animation-03.mp4" type="video/mp4">
+      مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+    </video>
+
+  </div>
+  </div>
+  <div class="video-modal" id="videoModal4">
+  <div class="video-modal-content">
+
+    <button class="video-modal-close" id="closeVideo4">×</button>
 
     <video
       controls
@@ -335,6 +360,26 @@ document.getElementById("closeVideo3").addEventListener("click", closeVideo3);
 
 videoModal3.addEventListener("click", (event) => {
   if (event.target === videoModal3) closeVideo3();
+});
+    const videoModal4 = document.getElementById("videoModal4");
+const video4 = videoModal4.querySelector("video");
+
+document.getElementById("openVideo4").addEventListener("click", () => {
+  videoModal4.classList.add("active");
+  document.body.style.overflow = "hidden";
+});
+
+function closeVideo4() {
+  videoModal4.classList.remove("active");
+  video4.pause();
+  video4.currentTime = 0;
+  document.body.style.overflow = "";
+}
+
+document.getElementById("closeVideo4").addEventListener("click", closeVideo4);
+
+videoModal4.addEventListener("click", (event) => {
+  if (event.target === videoModal4) closeVideo4();
 });
   </script>
 
