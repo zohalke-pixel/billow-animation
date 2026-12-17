@@ -361,12 +361,14 @@ document.getElementById("closeVideo3").addEventListener("click", closeVideo3);
 videoModal3.addEventListener("click", (event) => {
   if (event.target === videoModal3) closeVideo3();
 });
-    const videoModal4 = document.getElementById("videoModal4");
+   const videoModal4 = document.getElementById("videoModal4");
 const video4 = videoModal4.querySelector("video");
+const openVideo4 = document.getElementById("openVideo4");
 
-document.getElementById("openVideo4").addEventListener("click", () => {
+openVideo4.addEventListener("click", () => {
   videoModal4.classList.add("active");
   document.body.style.overflow = "hidden";
+  video4.play();
 });
 
 function closeVideo4() {
