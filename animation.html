@@ -220,6 +220,14 @@
   >
   <span class="play-icon">▶</span>
       </button>
+      <button class="video-card" id="openVideo6">
+  <img
+    src="images/animation6-cover.png"
+    alt="Animation 06"
+    class="video-cover"
+  >
+  <span class="play-icon">▶</span>
+      </button>
     </div>
 
     <a href="index.html#portfolio" class="back-home">
@@ -311,6 +319,23 @@
       style="width:100%; aspect-ratio:16/9; background:#000; border-radius:16px;"
     >
       <source src="videos/animation-05.mp4" type="video/mp4">
+      مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+    </video>
+
+  </div>
+  </div>
+  <div class="video-modal" id="videoModal6">
+  <div class="video-modal-content">
+
+    <button class="video-modal-close" id="closeVideo6">×</button>
+
+    <video
+      controls
+      playsinline
+      preload="metadata"
+      style="width:100%; aspect-ratio:16/9; background:#000; border-radius:16px;"
+    >
+      <source src="videos/animation-06.mp4" type="video/mp4">
       مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
     </video>
 
@@ -427,6 +452,26 @@ document.getElementById("closeVideo5").addEventListener("click", closeVideo5);
 
 videoModal5.addEventListener("click", (event) => {
   if (event.target === videoModal5) closeVideo5();
+});
+    const videoModal6 = document.getElementById("videoModal6");
+const video6 = videoModal6.querySelector("video");
+
+document.getElementById("openVideo6").addEventListener("click", () => {
+  videoModal6.classList.add("active");
+  document.body.style.overflow = "hidden";
+});
+
+function closeVideo6() {
+  videoModal6.classList.remove("active");
+  video6.pause();
+  video6.currentTime = 0;
+  document.body.style.overflow = "";
+}
+
+document.getElementById("closeVideo6").addEventListener("click", closeVideo6);
+
+videoModal6.addEventListener("click", (event) => {
+  if (event.target === videoModal6) closeVideo6();
 });
   </script>
 
