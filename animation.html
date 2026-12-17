@@ -369,14 +369,6 @@ document.getElementById("openVideo4").addEventListener("click", () => {
   document.body.style.overflow = "hidden";
 });
 
-const videoModal4 = document.getElementById("videoModal4");
-const video4 = videoModal4.querySelector("video");
-
-document.getElementById("openVideo4").addEventListener("click", () => {
-  videoModal4.classList.add("active");
-  document.body.style.overflow = "hidden";
-});
-
 function closeVideo4() {
   videoModal4.classList.remove("active");
   video4.pause();
