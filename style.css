@@ -669,3 +669,45 @@ a.work-card span,
 a.work-card small {
   color: inherit;
 }
+.footer-contact {
+  text-align: center;
+  margin: 30px auto 20px;
+  padding: 25px 15px;
+  border-top: 1px solid rgba(168, 217, 232, 0.25);
+}
+
+.copyright {
+  color: #a8d9e8;
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 18px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  font-size: 13px;
+}
+
+.contact-links a {
+  color: #f5d18c;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-links a:hover {
+  color: #a8d9e8;
+}
+
+@media (max-width: 600px) {
+  .footer-contact {
+    padding: 20px 12px;
+  }
+
+  .contact-links {
+    gap: 18px;
+  }
+}
